@@ -2,6 +2,9 @@
 
 # Complete Guide to Learning and Mastering Agentic AI
 
+<img width="573" height="818" alt="image" src="https://github.com/user-attachments/assets/d579b066-7b87-4919-ad29-fe99ae1bc958" />
+
+
 ## 1. **Foundation (2-3 months)**
 
 ### Core Concepts
