@@ -6,3 +6,5 @@ LLMs are not very effective with huge prompts.
 Retrieval - retrieve info in chunks
 augmentation - means we will take only relevant chunks
 generation - means simply send to the LLM
+
+How it does that, Langchain also provides a vector store and have vendor provided embedding model.
