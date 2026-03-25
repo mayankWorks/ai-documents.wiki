@@ -2,3 +2,7 @@ Problem : LLMs are not trained on private data. Eg a book like Harry potter or y
 So We need to find a way to effectively question answer over this document.
 
 LLMs are not very effective with huge prompts.
+
+Retrieval - retrieve info in chunks
+augmentation - means we will take only relevant chunks
+generation - means simply send to the LLM
