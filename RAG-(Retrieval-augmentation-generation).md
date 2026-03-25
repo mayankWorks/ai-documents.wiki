@@ -8,3 +8,6 @@ augmentation - means we will take only relevant chunks
 generation - means simply send to the LLM
 
 How it does that, Langchain also provides a vector store and have vendor provided embedding model.
+Examples:
+1. embedding model : OpenAIEmbeddings
+2. vector store db : PineconeVectorStore
