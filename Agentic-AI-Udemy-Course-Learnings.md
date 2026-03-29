@@ -1,3 +1,5 @@
+## RAG (Retrieval augmentation generation)
+
 Problem : LLMs are not trained on private data. Eg a book like Harry potter or your financial document.
 So We need to find a way to effectively question answer over this document.
 
@@ -11,3 +13,12 @@ How it does that, Langchain also provides a vector store and have vendor provide
 Examples:
 1. embedding model : OpenAIEmbeddings
 2. vector store db : PineconeVectorStore
+
+
+## LangGraph
+
+LangGraph ReAct agent with function calling - learnt to build this agent. Videos 92-97 are important.
+
+
+## Reflection Agent
+
