@@ -23,3 +23,9 @@ LangGraph ReAct agent with function calling - learnt to build this agent. Videos
 ## Reflection Agent
 
 Generation prompt, Reflection prompt.
+
+
+## MCP servers
+
+MCP Inspector : to inspect the MCP server and test it.
+llmtxts usage : Helps LLMs (like ChatGPT, Claude) understand and summarize a website's key content efficiently, rather than parsing complex HTML.
