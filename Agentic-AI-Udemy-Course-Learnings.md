@@ -30,3 +30,11 @@ Generation prompt, Reflection prompt.
 MCP Inspector : to inspect the MCP server and test it.
 
 llmtxts usage : Helps LLMs (like ChatGPT, Claude) understand and summarize a website's key content efficiently, rather than parsing complex HTML.
+
+
+## Deep Agents
+
+One example is Research Agents also available in GPT and claudecode.
+
+
+
