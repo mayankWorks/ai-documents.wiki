@@ -32,7 +32,7 @@ import requests
 print(f"this is Mayank's first python file for agent !")
 
 # Replace 'your_api_key' with your actual OpenWeatherMap API key
-api_key = '893a1a53a46f28ae1e2559469bffc08a'
+api_key = '12344556778881e2559469bffc08a'
 city = 'Bangalore'
 url = f'https://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key}&units=metric'
 
