@@ -12,6 +12,7 @@ Python 3.14.3
 pip 25.3 from /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pip (python 3.14)
 
 ### pip3 list
+```
 Package            Version
 ------------------ ---------
 certifi            2026.2.25
@@ -20,25 +21,28 @@ idna               3.11
 pip                25.3
 requests           2.33.1
 urllib3            2.6.3
+```
 
 ### run a code : 
 python3 weather.py
 
-`import requests`
+```
+import requests
 
-`print(f"this is Mayank's first python file for agent !")`
+print(f"this is Mayank's first python file for agent !")
 
-`# Replace 'your_api_key' with your actual OpenWeatherMap API key`
-`api_key = '893a1a53a46f28ae1e2559469bffc08a'`
-`city = 'Bangalore'`
-`url = f'https://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key}&units=metric'`
+# Replace 'your_api_key' with your actual OpenWeatherMap API key
+api_key = '893a1a53a46f28ae1e2559469bffc08a'
+city = 'Bangalore'
+url = f'https://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key}&units=metric'
 
-`response = requests.get(url)`
-`data = response.json()`
+response = requests.get(url)
+data = response.json()
 
-`if response.status_code == 200:`
-    `print(f"City: {data['name']}")`
-    `print(f"Temperature: {data['main']['temp']}°C")`
-    `print(f"Weather: {data['weather'][0]['description']}")`
-`else:`
-    `print("City not found or API error")`
+if response.status_code == 200:
+    print(f"City: {data['name']}")
+    print(f"Temperature: {data['main']['temp']}°C")
+    print(f"Weather: {data['weather'][0]['description']}")
+else:
+    print("City not found or API error")
+```
