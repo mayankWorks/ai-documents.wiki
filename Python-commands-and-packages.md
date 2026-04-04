@@ -11,7 +11,7 @@ Python 3.14.3
 ### pip3 --version
 pip 25.3 from /Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/pip (python 3.14)
 
-### Install pip3 package
+### Install pip3 package (eg: requests)
 ```
 python3 -m pip install requests
 ```
