@@ -6,7 +6,8 @@
 ### Commands:
 
 list all images : 
-docker ps -a 
+
+```docker ps -a```
 
 ### docker-compose tool:
 
@@ -30,19 +31,19 @@ Services run without blocking your terminal
 You can continue using the terminal
 ```
 
-to check if services are running via docker-compose:
+### to check if services are running via docker-compose:
 
 ```docker-compose ps```
 
-View logs of services :
+### View logs of services :
 
 ```docker-compose logs -f broker```
 
-Stop services :
+### Stop services :
 
 ```docker-compose down```
 
-Restart a service :
+### Restart a service :
 
 ```docker-compose restart broker```
 
