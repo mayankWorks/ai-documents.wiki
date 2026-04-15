@@ -35,5 +35,8 @@ langchain-ollama         1.1.0
 langchain-text-splitters 1.1.1
 
 
-Langchain Example:
+### Langchain Example:
 
+LangChain tools created with @tool decorator must be invoked using:
+
+tool.invoke({"parameter_name": "value"})
