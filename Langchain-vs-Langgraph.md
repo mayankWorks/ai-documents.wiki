@@ -13,13 +13,15 @@ ollama --version
 ollama list
 ```
 Test if Ollama is Running
-curl http://localhost:11434/api/tags
+
+```curl http://localhost:11434/api/tags```
 
 Quick Test in Python
-python3 -c "from langchain_ollama import ChatOllama; llm = ChatOllama(model='llama3.2'); print('Ollama is working!')"
+
+```python3 -c "from langchain_ollama import ChatOllama; llm = ChatOllama(model='llama3.2'); print('Ollama is working!')"```
 
 
-pip3 show langchain
+```pip3 show langchain
 
 pip3 install langchain langchain-ollama langchain-community
 
@@ -32,15 +34,16 @@ langchain-community      0.4.1
 langchain-core           1.2.29
 langchain-ollama         1.1.0
 langchain-text-splitters 1.1.1
-
+```
 
 ### Langchain Example:
 
 LangChain tools created with @tool decorator must be invoked using:
 
-tool.invoke({"parameter_name": "value"})
+```tool.invoke({"parameter_name": "value"})```
 
 
+### Code:
 ```
 from langchain_core.tools.base import BaseTool
 
