@@ -40,3 +40,76 @@ langchain-text-splitters 1.1.1
 LangChain tools created with @tool decorator must be invoked using:
 
 tool.invoke({"parameter_name": "value"})
+
+
+
+`from langchain_core.tools.base import BaseTool`
+`from langchain_ollama import ChatOllama`
+`from langchain_core.tools import tool`
+`from langchain.agents import create_agent`
+
+`# Define calculator tool using decorator`
+`@tool`
+`def calculator(expression: str) -> str:`
+    `"""Calculate mathematical expressions. Input should be a math expression like '25 * 4'"""`
+    `try:`
+        `result = eval(expression)`
+        `return str(result)`
+    `except Exception as e:`
+        `return f"Error: {str(e)}"`
+
+
+`# Create tools list`
+`tools: list[BaseTool] = [calculator, othertools]`
+
+`# Initialize LLM`
+`llm = ChatOllama(model="llama3.2", temperature=0)`
+
+`# Create agent using new API`
+`agent = create_agent(`
+    `model=llm,`
+    `tools=tools,`
+    `system_prompt="You are a helpful assistant. Use the available tools when needed to answer questions accurately.",`
+    `debug=True  # Enable verbose logging`
+`)`
+
+`# Run`
+`if __name__ == "__main__":`
+    `print("🤖 LangChain Agent with Ollama (llama3.2)")`
+    `print("="*60)`
+    
+    `try:`
+        `# Test 1: Math calculation`
+        `print("\n📝 Test 1: Math Calculation")`
+        `print("-" * 60)`
+        `inputs = {`
+            `"messages": [`
+                `{"role": "user", "content": "What is 25 * 4?"}`
+            `]`
+        `}`
+        
+        `# Stream the response (verbose output)`
+        `for chunk in agent.stream(inputs, stream_mode="updates"):`
+            `if "model" in chunk:`
+                `messages = chunk["model"]["messages"]`
+                `for msg in messages:`
+                    `if hasattr(msg, 'content') and msg.content:`
+                        `print(f"💬 Agent: {msg.content}")`
+            `elif "tools" in chunk:`
+                `messages = chunk["tools"]["messages"]`
+                `for msg in messages:`
+                    `print(f"🔧 Tool Result: {msg.content}")`
+        
+        `print("✅ Agent execution completed successfully!")`
+        `print("\n💡 This is a ReAct agent that:")`
+        `print("   - Reasons about which tool to use")`
+        `print("   - Takes actions (calls tools)")`
+        `print("   - Observes results")`
+        `print("   - Provides final answers")`
+        
+    `except Exception as e:`
+        `print(f"\n❌ Error occurred: {e}")`
+        `print("\n⚠️  Troubleshooting:")`
+        `print("   1. Make sure Ollama is running: ollama serve")`
+        `print("   2. Check if llama3.2 is installed: ollama list")`
+        `print("   3. Install if needed: ollama pull llama3.2")`
