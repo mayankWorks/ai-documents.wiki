@@ -7,11 +7,11 @@ LangGraph : is used for complex workflows.
 
 
 Install Langchain and ollama3.2:
-
-`brew install ollama`
-`ollama --version`
-`ollama list`
-
+```
+brew install ollama
+ollama --version
+ollama list
+```
 Test if Ollama is Running
 curl http://localhost:11434/api/tags
 
