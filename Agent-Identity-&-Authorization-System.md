@@ -3,5 +3,4 @@
 
 ### blast radius containment for compromised agents
 
-<img width="1440" height="1440" alt="image" src="https://github.com/user-attachments/assets/28529105-c898-42be-8a2c-77ff9e66be7d" />
-<img width="1440" height="1440" alt="image" src="https://github.com/user-attachments/assets/55609a40-749a-4245-92e2-f81d014a50aa" />
+<img width="640" height="640" alt="image" src="https://github.com/user-attachments/assets/55609a40-749a-4245-92e2-f81d014a50aa" />
