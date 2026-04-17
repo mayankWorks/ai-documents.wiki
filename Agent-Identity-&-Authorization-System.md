@@ -58,3 +58,9 @@ Here are the signal categories, roughly ordered from easiest to implement to mos
 Example : an agent tasked to "summarise this document" that's now trying to call a mail-sending tool.
 
 
+
+### Investigate automatic credential revocation mechanisms
+### What is lateral movement.
+### Analyze lateral movement prevention strategies.
+### Study damage assessment and forensics capabilities.
+### Research recovery and remediation workflows.
