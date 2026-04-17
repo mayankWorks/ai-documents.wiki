@@ -4,3 +4,7 @@
 ### blast radius containment for compromised agents
 
 <img width="640" height="640" alt="image" src="https://github.com/user-attachments/assets/55609a40-749a-4245-92e2-f81d014a50aa" />
+
+### What happens when an agent is flagged as compromised mid-run?
+
+<img width="640" height="822" alt="image" src="https://github.com/user-attachments/assets/97200c21-1917-400e-acfc-add7543c28cf" />
