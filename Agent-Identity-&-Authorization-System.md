@@ -24,7 +24,7 @@ The key decisions in detail
 **Revocation must be synchronous, not eventual.**
 The very first action — before any assessment — is cutting the agent's credentials. An async revocation that takes seconds is too slow if the agent is still making tool calls. This means your permission gate needs a live token validation path (check against a revocation list, not just a signed JWT) so the gate can enforce the revocation immediately.
 
-**In-flight action triage is the hardest part. **
+**In-flight action triage is the hardest part.**
 The agent may have been mid-way through a multi-step write when it was flagged. You need to know: did it already commit? Is there a compensating transaction available? Was data sent externally? The answers determine whether you're in a "contain and monitor" posture or a "notify affected parties" posture. This is why idempotent, reversible tool design matters so much — it turns a potential disaster into a recoverable incident.
 
 **Isolate vs. terminate is a confidence question.**
