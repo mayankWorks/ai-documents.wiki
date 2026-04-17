@@ -54,5 +54,7 @@ Here are the signal categories, roughly ordered from easiest to implement to mos
 * Layer 1 — Structural: separate instructions from content - so that prompt is separate than the code
 * Layer 2 — Lexical: pattern matching on known attack phrases
 * Layer 3 — Model-based: a separate inspector LLM : a cheap llm which just detects this before the actual llm call.
+* Layer 4 — Behavioral: intent comparison : even if injection slips through input scanning, you can catch it by comparing what the agent was asked to do with what it's about to do. Check the agent's pending tool calls against its original task description before execution.
+Example : an agent tasked to "summarise this document" that's now trying to call a mail-sending tool.
 
 
