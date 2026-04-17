@@ -21,6 +21,7 @@ When an agent is flagged mid-run, you're dealing with a live incident — the ag
 <img width="640" height="822" alt="image" src="https://github.com/user-attachments/assets/97200c21-1917-400e-acfc-add7543c28cf" />
 
 The key decisions in detail
+
 **Revocation must be synchronous, not eventual.**
 The very first action — before any assessment — is cutting the agent's credentials. An async revocation that takes seconds is too slow if the agent is still making tool calls. This means your permission gate needs a live token validation path (check against a revocation list, not just a signed JWT) so the gate can enforce the revocation immediately.
 
