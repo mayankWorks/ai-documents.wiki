@@ -60,7 +60,12 @@ Example : an agent tasked to "summarise this document" that's now trying to call
 
 
 ### Investigate automatic credential revocation mechanisms
+
 ### What is lateral movement.
+Lateral movement is the set of techniques an attacker uses to move from one compromised system to another within a network, after gaining an initial foothold.
+
+Instead of attacking directly from the outside, the attacker "lands" on a low-value system (e.g., a compromised user workstation or an AI agent), then pivots across the network to find higher-value targets (e.g., databases, domain controllers, or sensitive AI model repositories).
+
 ### Analyze lateral movement prevention strategies.
 ### Study damage assessment and forensics capabilities.
 ### Research recovery and remediation workflows.
