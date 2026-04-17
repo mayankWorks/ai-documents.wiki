@@ -38,3 +38,13 @@ Before you wipe anything, capture: the full prompt/context window the agent was 
 
 **Policy update closes the loop.** 
 The incident only ends when you've answered: how did this happen, and what changes to permission scope, anomaly detection thresholds, or input sanitization would have caught it earlier or reduced the blast radius?
+
+
+### What anomaly signals should trigger a compromised-agent flag?
+
+Good anomaly detection is about catching behavioral drift — the difference between what an agent is supposed to do and what it's actually doing. 
+Here are the signal categories, roughly ordered from easiest to implement to most sophisticated.
+
+<img width="640" height="872" alt="image" src="https://github.com/user-attachments/assets/e7b62565-13d5-470b-8f93-f90151bc707e" />
+
+
