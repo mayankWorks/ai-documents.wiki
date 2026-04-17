@@ -16,7 +16,8 @@ Any action that can't be undone (deleting data, sending emails, making payments,
 
 ### What happens when an agent is flagged as compromised mid-run?
 
-When an agent is flagged mid-run, you're dealing with a live incident — the agent may still be executing, holding locks, or mid-way through a multi-step action. Here's how a well-designed system handles it:The response protocol has two distinct phases: the immediate reaction in the first few seconds, and the post-incident investigation. Here's how each phase works, and the key decisions involved.
+When an agent is flagged mid-run, you're dealing with a live incident — the agent may still be executing, holding locks, or mid-way through a multi-step action. 
+Here's how a well-designed system handles it:The response protocol has two distinct phases: the immediate reaction in the first few seconds, and the post-incident investigation. Here's how each phase works, and the key decisions involved.
 
 <img width="640" height="822" alt="image" src="https://github.com/user-attachments/assets/97200c21-1917-400e-acfc-add7543c28cf" />
 
