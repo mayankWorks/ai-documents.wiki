@@ -61,6 +61,9 @@ Example : an agent tasked to "summarise this document" that's now trying to call
 
 ### Investigate automatic credential revocation mechanisms
 
+The key idea is simple: detect compromise → immediately cut off access → contain damage → recover safely
+The challenge is doing this fast, reliably, and without breaking legitimate workflows.
+
 ### What is lateral movement.
 Lateral movement is the set of techniques an attacker uses to move from one compromised system to another within a network, after gaining an initial foothold.
 
