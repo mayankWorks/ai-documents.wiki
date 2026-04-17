@@ -47,4 +47,12 @@ Here are the signal categories, roughly ordered from easiest to implement to mos
 
 <img width="640" height="872" alt="image" src="https://github.com/user-attachments/assets/e7b62565-13d5-470b-8f93-f90151bc707e" />
 
+### Ways to detect anomaly :
+
+1. implement rate limiting and scope checking on agent tool calls
+2. detect prompt injection in agent inputs at runtime
+* Layer 1 — Structural: separate instructions from content - so that prompt is separate than the code
+* Layer 2 — Lexical: pattern matching on known attack phrases
+* Layer 3 — Model-based: a separate inspector LLM : a cheap llm which just detects this before the actual llm call.
+
 
