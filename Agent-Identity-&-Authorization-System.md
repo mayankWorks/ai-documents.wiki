@@ -64,6 +64,63 @@ Example : an agent tasked to "summarise this document" that's now trying to call
 The key idea is simple: detect compromise → immediately cut off access → contain damage → recover safely
 The challenge is doing this fast, reliably, and without breaking legitimate workflows.
 
+Mechanism 1 — Short-lived tokens + Redis revocation list :
+This is the foundation. Agents should never hold long-lived credentials — they receive a scoped JWT at spawn time with a short TTL (5–15 minutes). The permission gate validates every tool call against this token and against a Redis revocation set.
+
+Mechanism 2 — Per-agent database roles :
+Instead of sharing a service account across agents, give each agent its own ephemeral PostgreSQL role at spawn time. Revoking access is then a single DROP ROLE — it kills all active sessions and prevents new connections instantly.
+
+Mechanism 3 — HashiCorp Vault dynamic credentials : 
+The key advantage here is that Vault can propagate revocation to the provider (AWS, GCP, etc.) immediately — the credential stops working at the source, not just inside your system.
+
+Sample code:
+
+```
+import asyncio
+
+class RevocationController:
+    def __init__(self, token_store, db_manager, vault_manager, audit_log):
+        self.tokens = token_store
+        self.db = db_manager
+        self.vault = vault_manager
+        self.audit = audit_log
+
+    async def revoke_agent(self, agent_id: str, reason: str, severity: str) -> dict:
+        start = time.monotonic()
+
+        # Fire all revocation paths concurrently — don't serialize
+        results = await asyncio.gather(
+            self._revoke_tokens(agent_id),
+            self._revoke_db(agent_id),
+            self._revoke_vault(agent_id),
+            return_exceptions=True   # don't let one failure block others
+        )
+
+        elapsed_ms = (time.monotonic() - start) * 1000
+
+        outcome = {
+            "agent_id": agent_id,
+            "reason": reason,
+            "severity": severity,
+            "elapsed_ms": round(elapsed_ms, 1),
+            "token_revocation": "ok" if not isinstance(results[0], Exception) else str(results[0]),
+            "db_revocation":    "ok" if not isinstance(results[1], Exception) else str(results[1]),
+            "vault_revocation": "ok" if not isinstance(results[2], Exception) else str(results[2]),
+        }
+
+        await self.audit.record("REVOCATION", outcome)
+        return outcome
+
+    async def _revoke_tokens(self, agent_id):
+        self.tokens.revoke_all_for_agent(agent_id)
+
+    async def _revoke_db(self, agent_id):
+        await self.db.revoke(agent_id)
+
+    async def _revoke_vault(self, agent_id):
+        await self.vault.revoke(agent_id)
+```
+
 ### What is lateral movement.
 Lateral movement is the set of techniques an attacker uses to move from one compromised system to another within a network, after gaining an initial foothold.
 
