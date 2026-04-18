@@ -127,5 +127,10 @@ Lateral movement is the set of techniques an attacker uses to move from one comp
 Instead of attacking directly from the outside, the attacker "lands" on a low-value system (e.g., a compromised user workstation or an AI agent), then pivots across the network to find higher-value targets (e.g., databases, domain controllers, or sensitive AI model repositories).
 
 ### Analyze lateral movement prevention strategies.
+
+Lateral movement is what turns a single compromised agent into a system-wide breach. The attacker's goal is to use the foothold in Agent B to reach Agent A's data, the orchestrator's credentials, or resources the compromised agent was never supposed to touch. 
+**Prevention is about making each agent a dead end.**
+
+
 ### Study damage assessment and forensics capabilities.
 ### Research recovery and remediation workflows.
