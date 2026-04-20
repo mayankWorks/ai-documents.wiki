@@ -131,6 +131,21 @@ Instead of attacking directly from the outside, the attacker "lands" on a low-va
 Lateral movement is what turns a single compromised agent into a system-wide breach. The attacker's goal is to use the foothold in Agent B to reach Agent A's data, the orchestrator's credentials, or resources the compromised agent was never supposed to touch. 
 **Prevention is about making each agent a dead end.**
 
+<img width="640" height="600" alt="image" src="https://github.com/user-attachments/assets/4fb7bfb3-dadf-40c4-8e7e-6548f7b1e57f" />
+
+1. Enforce orchestrator-mediated communication : The single most effective structural control: agents must never communicate directly with each other. All inter-agent messaging goes through the orchestrator, which validates, logs, and rate-limits every exchange. A compromised agent that can only talk to the orchestrator has no path to contaminate its peers — it's already in a dead end.
+
+2. Private, non-shared memory : Agents should not share a db, Shared scratchpads and shared vector stores are lateral movement highways. If Agent A and Agent B can both write to the same memory space, a compromised Agent B can poison Agent A's context simply by writing malicious content that Agent A will later read and act on.
+
+3. Network namespace isolation 👍 
+At the infrastructure level, each agent runs in its own network namespace with an explicit egress allowlist. An agent that can only reach its permitted tool endpoints cannot make unexpected outbound connections — even if it's been injected with instructions to call attacker.com. The network layer enforces what the permission gate enforces at the application layer: defense in depth.
+
+4. Ephemeral, agent-scoped filesystems
+Agents should not have access to a persistent shared filesystem. Each agent gets an ephemeral scratch volume that is destroyed when the agent terminates. This prevents a compromised agent from leaving behind poisoned files that a future agent run will pick up, and prevents cross-agent file-based communication that bypasses your logging.
+Secrets in particular should never be written to disk at all — they should be injected at runtime via environment variables from the secret manager and exist only in memory.
+
+5. Blast radius pre-planning
+The goal is that the answer to "worst case reach" for any single agent is: only its own explicitly granted resources, nothing else.
 
 ### Study damage assessment and forensics capabilities.
 ### Research recovery and remediation workflows.
