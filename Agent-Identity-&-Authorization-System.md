@@ -186,6 +186,15 @@ Three tiers, each with different response playbooks:
 
 **Data exfiltrated** means confirmed outbound transfer of sensitive data. This triggers your breach response playbook in full: legal review, regulatory notification timelines, affected user communication, and potentially public disclosure depending on jurisdiction and data type.
 
+### Phase 4 — Notification and remediation
+
+Notification decisions depend entirely on Phase 3 classification and the nature of the data involved.
+
+For any data involving personal information, your regulatory obligations under GDPR, HIPAA, or equivalent frameworks set hard timelines regardless of how the breach happened — an AI agent being the vector doesn't change your obligations. GDPR's 72-hour supervisory authority notification clock starts from when you became aware of a breach, not when it was contained.
+
+For data remediation, the main questions are: were any writes committed that need to be rolled back? If the agent wrote to a database under attacker direction, those rows need to be identified and quarantined before being trusted by downstream systems. A compromised agent that wrote records, sent emails, or pushed to external systems may have caused downstream effects that persist long after the agent itself is terminated. Trace every write the agent made and verify its legitimacy individually.
+
+The final output of a complete damage assessment is a written incident record that answers: what happened, when, what data was affected, what the confirmed impact was, what notifications were made, and what architectural changes prevent recurrence. That last part — recurrence prevention — is what closes the loop back to your permission gate, anomaly detection, and blast radius containment architecture.
 
 
 ### Research recovery and remediation workflows.
