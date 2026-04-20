@@ -207,24 +207,34 @@ It has three distinct tracks that run in parallel: data remediation, system rest
 
 **Track 1 — Data remediation**
 
-Identifying tainted writes is the first and hardest step. If your audit log records agent ID and timestamp on every database write, you can query all writes made by the compromised agent between the estimated compromise time and revocation. If you don't have that level of write attribution, you're doing archaeology — comparing pre-incident snapshots against current state to find unexpected differences.
+**Identifying tainted writes** is the first and hardest step. If your audit log records agent ID and timestamp on every database write, you can query all writes made by the compromised agent between the estimated compromise time and revocation. If you don't have that level of write attribution, you're doing archaeology — comparing pre-incident snapshots against current state to find unexpected differences.
 The output of this step is a quarantine list: specific rows, files, messages, or records that were created or modified under attacker direction. Quarantine means moving them to an isolated table or storage location — never deleting yet, because they're evidence and you may need them to understand the full attack scope.
-Restoring clean state then has two options depending on what you found. If the tainted writes are small and well-bounded, surgical remediation works — remove the quarantined records and replay any legitimate writes from the audit log that were co-mingled with attacker-directed ones. If the blast was wider and you can't cleanly separate legitimate from tainted, point-in-time restore from a pre-incident snapshot is safer, accepting the loss of some legitimate work as the price of a known-clean state.
-Notifying downstream is often overlooked. Any system that consumed, cached, or acted on data written by the compromised agent needs to know that data may be tainted. This includes read caches, derived datasets, queues that consumed the agent's outputs, and any external systems the agent sent data to via API calls. Each of those represents a potential propagation path for the attacker's effects.
+
+**Restoring clean state** then has two options depending on what you found. If the tainted writes are small and well-bounded, surgical remediation works — remove the quarantined records and replay any legitimate writes from the audit log that were co-mingled with attacker-directed ones. If the blast was wider and you can't cleanly separate legitimate from tainted, point-in-time restore from a pre-incident snapshot is safer, accepting the loss of some legitimate work as the price of a known-clean state.
+
+**Notifying downstream** is often overlooked. Any system that consumed, cached, or acted on data written by the compromised agent needs to know that data may be tainted. This includes read caches, derived datasets, queues that consumed the agent's outputs, and any external systems the agent sent data to via API calls. Each of those represents a potential propagation path for the attacker's effects.
 
 **Track 2 — System restoration**
 
-Never restore the compromised agent from its own image. Rebuild from a verified base image — the same source your CI/CD pipeline would use for a fresh deployment. The assumption is that the agent's runtime environment may be untrustworthy after compromise.
+**Never restore the compromised agent from its own image**. Rebuild from a verified base image — the same source your CI/CD pipeline would use for a fresh deployment. The assumption is that the agent's runtime environment may be untrustworthy after compromise.
 Fresh credentials are mandatory. Every secret the agent held — database passwords, API keys, tokens — must be treated as potentially leaked and replaced, even if your analysis suggests they weren't actually exfiltrated. The cost of rotating credentials is far lower than the cost of discovering post-incident that the attacker retained a working secret.
-Canary rollout is the right re-entry pattern. Restore the agent to a staging environment first, run it against representative workloads, and verify its behaviour matches baseline. Then reintroduce it to production with a small traffic slice — say, 5% — with anomaly detection sensitivity temporarily elevated. Widen traffic gradually as confidence builds. This gives you a recovery abort path if something unexpected emerges in production before full rollout.
+
+**Canary rollout** is the right re-entry pattern. Restore the agent to a staging environment first, run it against representative workloads, and verify its behaviour matches baseline. Then reintroduce it to production with a small traffic slice — say, 5% — with anomaly detection sensitivity temporarily elevated. Widen traffic gradually as confidence builds. This gives you a recovery abort path if something unexpected emerges in production before full rollout.
 
 **Track 3 — Architectural hardening**
 
 Every incident is a free penetration test. The attacker showed you exactly which gap they used — the job now is to close it and close adjacent gaps they could have used.
-Tighten grants by auditing what permissions the compromised agent actually needed vs what it held. Over-permissioning is almost always discovered in post-incident review. This is the moment where it's easiest to get organisational alignment on removing permissions — the risk is vivid and recent.
-Update detectors using the actual attack artifacts. The specific injection patterns used, the anomalous tool call sequences, the encoded payloads — all of these become new detection signatures. Your anomaly detector should emerge from every incident with higher precision than it had going in.
-Hardening the input pipeline means specifically addressing the vector the attacker used. If the compromise was via a document the agent read, that document type now gets an additional inspection step. If it was via an API response, that API's outputs get sanitised before entering the agent context. Close the specific door, then audit adjacent doors.
-Red team retesting is the verification step for this track. Before you declare the hardening complete, have someone specifically attempt to reproduce the attack that succeeded, plus variations of it. If it fails, the fix holds. If a variation still works, you have more to do. This is the only way to avoid the false confidence of having written a fix without confirming it actually works.
-The verification gate
+
+**Tighten grants** by auditing what permissions the compromised agent actually needed vs what it held. Over-permissioning is almost always discovered in post-incident review. This is the moment where it's easiest to get organisational alignment on removing permissions — the risk is vivid and recent.
+
+**Update detectors** using the actual attack artifacts. The specific injection patterns used, the anomalous tool call sequences, the encoded payloads — all of these become new detection signatures. Your anomaly detector should emerge from every incident with higher precision than it had going in.
+
+**Hardening the input pipeline** means specifically addressing the vector the attacker used. If the compromise was via a document the agent read, that document type now gets an additional inspection step. If it was via an API response, that API's outputs get sanitised before entering the agent context. Close the specific door, then audit adjacent doors.
+
+**Red team retesting** is the verification step for this track. Before you declare the hardening complete, have someone specifically attempt to reproduce the attack that succeeded, plus variations of it. If it fails, the fix holds. If a variation still works, you have more to do. This is the only way to avoid the false confidence of having written a fix without confirming it actually works.
+
+**The verification gate**
+
 All three tracks must independently sign off before the system returns to production. The gate exists because the tracks affect each other — a system restored with clean infrastructure but tainted data is still compromised, and clean data in a system with unpatched attack vectors is still vulnerable. You need all three simultaneously.
+
 The sign-off criteria should be explicit: data team confirms clean state verified, engineering confirms fresh image and credentials deployed and smoke-tested, security confirms hardening implemented and retest passed. Written sign-off, timestamped, stored in the incident record.
