@@ -155,7 +155,7 @@ It happens in parallel with containment — you don't wait for revocation to com
 
 <img width="640" height="680" alt="image" src="https://github.com/user-attachments/assets/cdf63b55-3b38-4b0d-af8a-e444159c687e" />
 
-Phase 1 — Evidence collection
+### Phase 1 — Evidence collection
 Start collecting immediately, before any cleanup. The instinct to remediate first is wrong — remediation destroys evidence. Preserve first, fix second.
 
 If you don't have the context snapshot — if you didn't take one at detection time — this is the most critical gap in your forensic posture. It's the evidence you most need and the evidence that disappears fastest. Capturing it should be the first automated action on detection, before even token revocation.
@@ -166,7 +166,26 @@ The four sources you need are the :
 3. network flow logs (what IP addresses did the agent's namespace connect to, and how much data was transferred)
 4. resource access logs from your database, object store, and secrets manager (what was read, what was written, what was queried).
 
-Phase 2 — Action reconstruction
+### Phase 2 — Action reconstruction
+
+With evidence in hand, build a chronological timeline. The key questions are:
+
+**When did compromise begin?** The injection might have arrived well before anomaly detection fired. Look for the first tool call that doesn't fit the original task description — that's your approximate compromise time. Everything between that timestamp and revocation is suspect.
+
+**Which actions were legitimate vs attacker-directed?** Compare the task the agent was spawned with against its actual action sequence. Actions that align with the original task are likely legitimate. Actions that diverge — especially novel destinations, out-of-scope tools, or unusual parameter shapes — are attacker-directed. The attacker typically lets the agent complete enough legitimate work to avoid early detection, so you'll often see a clean early phase followed by a divergence point.
+
+**Was data accessed or actually exfiltrated?** This is the most consequential distinction. Accessed means the agent read something it shouldn't have. Exfiltrated means it successfully transmitted that data externally. The difference determines your notification obligations. Check your network logs for outbound connections to novel destinations, and cross-reference the volume of data transferred against what you know was read. A 200-byte outbound connection after reading a 50KB database table is suspicious but not conclusive. A 50KB outbound connection to an unknown endpoint shortly after a database read is exfiltration until proven otherwise.
+
+### Phase 3 — Impact classification
+
+Three tiers, each with different response playbooks:
+
+**Contained** means the agent was flagged and stopped before any data left the system and before any malicious writes were committed. The blast radius is entirely internal. You still need to audit what was read and why, but there's no external notification obligation and no downstream data integrity question. Root cause analysis and policy update are the priorities.
+
+**Data accessed** means sensitive data was read by the compromised agent, but you have no confirmed evidence it was transmitted externally. This is an ambiguous, uncomfortable state — you can't prove exfiltration didn't happen, especially if your network logging has gaps. Treat it conservatively: assume potential exposure and make notification decisions based on the sensitivity of the data accessed, not on the absence of confirmed exfiltration evidence.
+
+**Data exfiltrated** means confirmed outbound transfer of sensitive data. This triggers your breach response playbook in full: legal review, regulatory notification timelines, affected user communication, and potentially public disclosure depending on jurisdiction and data type.
+
 
 
 ### Research recovery and remediation workflows.
