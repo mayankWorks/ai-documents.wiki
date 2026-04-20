@@ -148,4 +148,25 @@ Secrets in particular should never be written to disk at all — they should be 
 The goal is that the answer to "worst case reach" for any single agent is: only its own explicitly granted resources, nothing else.
 
 ### Study damage assessment and forensics capabilities.
+
+Damage assessment is the structured process of answering: **what did the compromised agent actually do, to what, and what is the downstream impact?**
+
+It happens in parallel with containment — you don't wait for revocation to complete before starting the assessment.
+
+<img width="640" height="680" alt="image" src="https://github.com/user-attachments/assets/cdf63b55-3b38-4b0d-af8a-e444159c687e" />
+
+Phase 1 — Evidence collection
+Start collecting immediately, before any cleanup. The instinct to remediate first is wrong — remediation destroys evidence. Preserve first, fix second.
+
+If you don't have the context snapshot — if you didn't take one at detection time — this is the most critical gap in your forensic posture. It's the evidence you most need and the evidence that disappears fastest. Capturing it should be the first automated action on detection, before even token revocation.
+
+The four sources you need are the :
+1. audit log (every tool call the agent made, with timestamps and parameters)
+2. the context snapshot captured at flag time (this is where the injection payload lives — you need it to understand what the agent was instructed to do)
+3. network flow logs (what IP addresses did the agent's namespace connect to, and how much data was transferred)
+4. resource access logs from your database, object store, and secrets manager (what was read, what was written, what was queried).
+
+Phase 2 — Action reconstruction
+
+
 ### Research recovery and remediation workflows.
