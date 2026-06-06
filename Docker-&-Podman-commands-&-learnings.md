@@ -78,3 +78,30 @@ source ~/.bashrc  # or ~/.zshrc
 brew install docker-compose
 
 docker-compose -v
+
+
+### Check docker compose output:
+
+`cat /tmp/compose-output.log | tail -50`
+
+
+### Solution: Increase Podman VM memory
+
+
+# Stop the current machine
+podman machine stop
+
+# Remove it (your containers will be lost, but that's okay)
+podman machine rm podman-machine-default
+
+# Create a new machine with more memory (4GB instead of 2GB)
+podman machine init --memory 4096 --cpus 4 --disk-size 100
+
+# Start the new machine
+podman machine start
+
+# Then try docker-compose again
+export DOCKER_HOST="unix:///var/folders/mz/zrwrglkx0yl31f6d_qvt4q_40000gn/T/podman/podman-machine-default-api.sock"
+docker-compose up -d
+
+
