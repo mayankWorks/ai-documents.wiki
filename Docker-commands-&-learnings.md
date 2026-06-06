@@ -48,3 +48,32 @@ You can continue using the terminal
 ```docker-compose restart broker```
 
 
+## If you don't have docker desktop on your machine :
+
+Use podman as alternative.
+
+1. Install Podman using Homebrew:
+
+brew install podman
+
+2. Initialize Podman machine:
+
+podman machine init
+podman machine start
+
+3. Verify installation:
+
+podman --version
+podman ps
+
+4. Set up Docker compatibility (optional):
+
+Create a Docker alias to use docker commands with Podman:
+
+echo 'alias docker=podman' >> ~/.bashrc  # or ~/.zshrc for zsh
+source ~/.bashrc  # or ~/.zshrc
+
+5. For Docker Compose compatibility:
+
+brew install docker-compose
+
