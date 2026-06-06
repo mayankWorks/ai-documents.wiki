@@ -77,3 +77,4 @@ source ~/.bashrc  # or ~/.zshrc
 
 brew install docker-compose
 
+docker-compose -v
